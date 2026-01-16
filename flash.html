@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru">
+<head>
+<title>Победители</title>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<script type="text/javascript" src="js/swfobject.js"></script>
+</head>
+
+<body
+ marginwidth="0"
+ marginheight="0"
+ topmargin="0"
+ leftmargin="0"
+ rightmargin="0"
+ bottommargin="0"
+ bgcolor="white"
+ background="img/sys/flash_bg.jpg">
+
+<table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td align="center" valign="middle" style="background-image:url(img/sys/bg_round3.jpg);background-repeat: no-repeat; background-position:center;">
+      <table width="1020" height="710" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td>
+          <span id="flash"></span>
+          <noscript>
+          <object width="1020" height="710" classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=7,0,19,0" align="middle">
+            <param name="allowScriptAccess" value="sameDomain" />
+            <param name="movie" value="victors.swf" />
+            <param name="quality" value="high" />
+            <param name="bgcolor" value="#ffffff" />
+            <param name="FlashVars" value="debugFlag=0" />
+            <embed src="victors.swf" quality="high" FlashVars="debugFlag=0" bgcolor="#ffffff" width="1020" height="710" align="middle" allowScriptAccess="sameDomain" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer" />
+          </object>
+          </noscript>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr id="kioskModeHint">
+    <td align="center" valign="middle" style="height:120px; padding:0; margin:0; background: url(img/sys/hint-f11.png) center center no-repeat;">
+        <span style="font-family: Tahoma, sans-serif; font-size: 13px; font-weight: normal; color:#ffffff;">Рекомендуемый режим просмотра включается нажатием F11</span>
+    </td>
+  </tr>
+</table>
+
+<script type="text/javascript">
+<!--//
+
+function applyParameters(object){
+  var str = window.location.href;
+  var doResume, noSound, initialStage, initialFrame;
+  
+  var resRe = /DR=(\d+)/;
+  var resAr = resRe.exec(str);
+  if (resAr != null) {
+    doResume = RegExp.$1;
+    if (doResume != null) object['doResume'] = parseInt(doResume) ? '1' : '0';
+  }
+
+  var resRe = /NS=(\d+)/;
+  var resAr = resRe.exec(str);
+  if (resAr != null) {
+    noSound = RegExp.$1;
+    if (noSound != null) object['noMusic'] = parseInt(noSound) ? '1' : '0';
+  }
+
+  var resRe = /IS=(\d+)/;
+  var resAr = resRe.exec(str);
+  if (resAr != null) {
+    initialStage = RegExp.$1;
+    if (initialStage != null) object['initialStage'] = parseInt(initialStage);
+  }
+
+  var resRe = /IF=(\d+)/;
+  var resAr = resRe.exec(str);
+  if (resAr != null) {
+    initialFrame = RegExp.$1;
+    if (initialFrame != null) object['initialFrame'] = parseInt(initialFrame);
+  }
+  return true;
+};
+
+var swfWidth = 1020;
+var swfHeight = 710;
+var flashvars = {};
+flashvars['exitURL'] = encodeURIComponent("index.html");
+applyParameters(flashvars);
+
+var params = {
+  quality: "high",
+  allowscriptaccess: "victors.swf",
+  bgcolor: "#ffffff",
+  align: "middle",
+  play: "true"
+};
+var attributes = {};
+  
+swfobject.embedSWF( 'victors.swf', 'flash', swfWidth, swfHeight, "8.0.0", false, flashvars, params, attributes );
+
+
+// check for fullscreen
+function getWindowInnerWidth(win) {
+  if( !win ) return undefined;
+  if( win.innerWidth ) {
+    return parseInt(win.innerWidth);
+  }
+  else if( win.document && win.document.body && win.document.body.clientWidth ) {
+    return parseInt(win.document.body.clientWidth);
+  }
+  return null;
+}
+
+function getWindowInnerHeight(win) {
+  if( !win ) return undefined;
+  if( win.innerHeight ) {
+    return parseInt(win.innerHeight);
+  }
+  else if( win.document && win.document.body && win.document.body.clientHeight ) {
+    return parseInt(win.document.body.clientHeight);
+  }
+  return null;
+}
+
+function showHint() {
+  document.getElementById('kioskModeHint').style.display = '';
+}
+
+function hideHint() {
+  document.getElementById('kioskModeHint').style.display = 'none';
+}
+
+function updateHint() {
+  var winWidth = getWindowInnerWidth(window);
+  var winHeight = getWindowInnerHeight(window);
+  var winAvWidth = parseInt(window.screen.availWidth);
+  var winAvHeight = parseInt(window.screen.availHeight);
+  if( (( winAvWidth - winWidth ) > 20) || (( winAvHeight - winHeight ) > 20) ) {
+    showHint();
+  }
+  else {
+    hideHint();
+  }
+  return undefined;
+}
+
+try {
+  window.addEventListener('resize', window.updateHint, false);
+}
+catch(e){
+  try {
+    window.attachEvent('onresize', window.updateHint);
+  }
+  catch(e){
+  };
+};
+
+updateHint();
+
+//-->
+</script>
+
+<script type="text/javascript" src="http://www.google-analytics.com/ga.js"></script>
+<script type="text/javascript"><!--
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-1831396-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script');
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+        'http://www') + '.google-analytics.com/ga.js';
+    ga.setAttribute('async', 'true');
+    document.documentElement.firstChild.appendChild(ga);
+  })();
+//-->
+</script>
+
+</body>
+</html>
